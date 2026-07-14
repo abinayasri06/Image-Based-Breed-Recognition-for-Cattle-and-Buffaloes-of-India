@@ -1,0 +1,525 @@
+/* ============================================================
+   style.css
+   Custom styles for the Indian Cattle & Buffalo Breed
+   Recognition web application.
+   Built on top of Bootstrap 5.
+   ============================================================ */
+
+/* ---- 1. Design tokens / color system ---- */
+:root {
+    /* Primary - deep teal-green (represents agriculture/nature) */
+    --primary-50:  #e6f7f2;
+    --primary-100: #c1ebdd;
+    --primary-200: #97ddc6;
+    --primary-300: #6bcdae;
+    --primary-400: #45bf96;
+    --primary-500: #2ba882;   /* main */
+    --primary-600: #1f8a6a;
+    --primary-700: #176b52;
+    --primary-800: #0f4d3a;
+    --primary-900: #082e23;
+
+    /* Secondary - warm amber (represents cattle/earth) */
+    --secondary-50:  #fef6e9;
+    --secondary-100: #fce8c6;
+    --secondary-200: #f9d08e;
+    --secondary-300: #f5b557;
+    --secondary-400: #f29c2f;
+    --secondary-500: #e07a0e;  /* main */
+    --secondary-600: #b8620b;
+    --secondary-700: #914c09;
+
+    /* Accent */
+    --accent: #0d9488;
+
+    /* Status colors */
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --error:   #dc2626;
+    --info:    #0ea5e9;
+
+    /* Neutrals */
+    --neutral-50:  #f8fafc;
+    --neutral-100: #f1f5f9;
+    --neutral-200: #e2e8f0;
+    --neutral-300: #cbd5e1;
+    --neutral-400: #94a3b8;
+    --neutral-500: #64748b;
+    --neutral-600: #475569;
+    --neutral-700: #334155;
+    --neutral-800: #1e293b;
+    --neutral-900: #0f172a;
+
+    /* Dark backgrounds */
+    --bg-dark: #0c1f1a;
+    --bg-dark-soft: #14302a;
+
+    /* Typography */
+    --font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    --text-light: #e2e8f0;
+    --text-muted-light: #94a3b8;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+/* ---- 2. Global resets ---- */
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--neutral-50);
+    color: var(--neutral-800);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 { line-height: 1.2; font-weight: 600; }
+
+/* ---- 3. Navbar ---- */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-800), var(--primary-600));
+    padding: 0.85rem 0;
+    box-shadow: var(--shadow-md);
+}
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fff !important;
+}
+.navbar .nav-link {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fff !important;
+}
+
+/* ---- 4. Icon sizing ---- */
+.icon-sm  { width: 18px; height: 18px; }
+.icon-md  { width: 28px; height: 28px; }
+.icon-lg  { width: 48px; height: 48px; }
+
+/* ---- 5. Hero section ---- */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-800) 0%, var(--primary-600) 50%, var(--primary-500) 100%);
+    color: #fff;
+    padding: 4.5rem 0 5rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+}
+.hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.9;
+    max-width: 650px;
+    margin: 0 auto;
+}
+.badge.bg-accent {
+    background-color: var(--accent);
+    color: #fff;
+    font-weight: 500;
+    padding: 0.5em 1em;
+    font-size: 0.8rem;
+}
+
+/* ---- 6. About hero ---- */
+.about-hero {
+    background: linear-gradient(135deg, var(--primary-800), var(--primary-600));
+    color: #fff;
+    padding: 3rem 0;
+}
+
+/* ---- 7. Upload section ---- */
+.upload-section { background-color: var(--neutral-50); }
+
+.upload-card {
+    border: none;
+    border-radius: var(--radius-lg);
+    background: #fff;
+}
+
+.upload-icon-wrapper {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--primary-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.upload-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--primary-500);
+}
+
+.upload-zone {
+    border: 2px dashed var(--neutral-300);
+    border-radius: var(--radius-md);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--neutral-50);
+}
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--primary-400);
+    background: var(--primary-50);
+    transform: scale(1.01);
+}
+
+/* Preview */
+.preview-container {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+}
+.preview-container img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    display: block;
+}
+.btn-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-remove:hover { background: var(--error); }
+
+/* ---- 8. Buttons ---- */
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-md);
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(43,168,130,0.3);
+}
+.btn-primary-custom:hover {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(43,168,130,0.4);
+}
+.btn-primary-custom:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-outline-custom {
+    background: transparent;
+    color: var(--primary-600);
+    border: 2px solid var(--primary-500);
+    font-weight: 600;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-md);
+    transition: all 0.25s ease;
+}
+.btn-outline-custom:hover {
+    background: var(--primary-50);
+    color: var(--primary-700);
+}
+
+/* ---- 9. Info cards ---- */
+.info-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px solid var(--neutral-200);
+    transition: all 0.25s ease;
+}
+.info-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+.info-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+.info-icon i { width: 28px; height: 28px; }
+.bg-primary-soft  { background: var(--primary-50);  color: var(--primary-600); }
+.bg-success-soft  { background: #dcfce7;            color: var(--success); }
+.bg-warning-soft  { background: #fef3c7;            color: #b45309; }
+.bg-info-soft     { background: #e0f2fe;            color: var(--info); }
+
+/* ---- 10. Result section ---- */
+.result-section { background-color: var(--neutral-50); }
+
+.success-banner {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 1.5rem;
+    border: 1px solid #bbf7d0;
+}
+.success-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.success-icon {
+    width: 36px;
+    height: 36px;
+    color: #fff;
+}
+
+.result-card {
+    border: none;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+.card-header-custom {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+    color: #fff;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.result-image-wrapper {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+.result-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.result-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.result-value {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--neutral-800);
+}
+.result-divider {
+    border: none;
+    border-top: 1px solid var(--neutral-200);
+    margin: 1.25rem 0;
+}
+
+/* Confidence bar */
+.confidence-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--neutral-200);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+/* Probability bars */
+.prob-bar {
+    width: 100%;
+    height: 10px;
+    background: var(--neutral-200);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.prob-fill {
+    height: 100%;
+    background: var(--neutral-400);
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+.prob-fill-active {
+    background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+}
+
+.text-primary-custom { color: var(--primary-600) !important; }
+.text-muted-light { color: var(--text-muted-light) !important; }
+
+/* ---- 11. About page ---- */
+.section-title {
+    color: var(--neutral-800);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.bg-soft { background-color: var(--neutral-100); }
+
+.tech-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--neutral-200);
+    transition: all 0.25s ease;
+}
+.tech-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+.tech-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--primary-500);
+    margin-bottom: 1rem;
+}
+
+.breed-group-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+}
+.breed-group-header {
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.breed-group-body { padding: 1.5rem; }
+.breed-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+}
+.breed-list li {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--neutral-700);
+}
+
+/* Workflow */
+.workflow-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+.workflow-step {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    border: 1px solid var(--neutral-200);
+    min-width: 150px;
+    transition: all 0.25s ease;
+}
+.workflow-step:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+.workflow-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.75rem;
+    border-radius: 50%;
+    background: var(--primary-50);
+    color: var(--primary-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.workflow-icon i { width: 24px; height: 24px; }
+.workflow-step span { font-weight: 500; font-size: 0.9rem; }
+.workflow-arrow { color: var(--neutral-400); }
+.workflow-arrow i { width: 24px; height: 24px; }
+
+/* ---- 12. Footer ---- */
+.footer {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    padding: 2rem 0;
+}
+
+/* ---- 13. Alerts ---- */
+.alert { border-radius: var(--radius-md); }
+
+/* ---- 14. Responsive ---- */
+@media (max-width: 768px) {
+    .hero-title { font-size: 1.75rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .result-value { font-size: 1.1rem; }
+    .workflow-arrow { display: none; }
+    .workflow-container { flex-direction: column; }
+}
+
+/* ---- 15. Animations ---- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.upload-card, .result-card, .info-card, .tech-card,
+.success-banner, .breed-group-card, .workflow-step {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+.success-icon-wrapper { animation: pulse 1.5s ease-in-out infinite; }

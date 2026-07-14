@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Breed Recognition AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+                <i data-lucide="cow" class="icon-sm"></i>
+                <span>Breed Recognition AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('about') }}">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero text-center py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-accent mb-3">Final Year B.E. / B.Tech Project</span>
+                    <h1 class="hero-title">About This Project</h1>
+                    <p class="hero-subtitle">An end-to-end deep learning application that identifies the breed of Indian cattle and buffaloes from images using MobileNetV2 transfer learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h3 class="section-title mb-4"><i data-lucide="book-open" class="icon-sm me-2"></i>Project Overview</h3>
+                    <p>India has a rich diversity of indigenous cattle and buffalo breeds, each with unique characteristics suited to different climatic regions.  Identifying the breed of an animal is important for breeding management, veterinary care, insurance, and livestock trading.</p>
+                    <p>This project builds a <strong>deep learning-based image classification system</strong> that can automatically identify the breed of an Indian cattle or buffalo from a photograph.  The system uses <strong>MobileNetV2</strong>, a lightweight convolutional neural network pretrained on ImageNet, fine-tuned via transfer learning on a custom dataset of 15 Indian breeds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="py-5 bg-soft">
+        <div class="container">
+            <h3 class="section-title text-center mb-5"><i data-lucide="cpu" class="icon-sm me-2"></i>Technology Stack</h3>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3 col-sm-6">
+                    <div class="tech-card text-center">
+                        <i data-lucide="brain" class="tech-icon"></i>
+                        <h6>TensorFlow / Keras</h6>
+                        <p>Deep learning framework for model building and training</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="tech-card text-center">
+                        <i data-lucide="image" class="tech-icon"></i>
+                        <h6>OpenCV</h6>
+                        <p>Image processing and noise removal</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="tech-card text-center">
+                        <i data-lucide="server" class="tech-icon"></i>
+                        <h6>Flask</h6>
+                        <p>Python web framework for the backend API</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="tech-card text-center">
+                        <i data-lucide="layout" class="tech-icon"></i>
+                        <h6>Bootstrap 5</h6>
+                        <p>Responsive frontend UI framework</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Breeds -->
+    <section class="py-5">
+        <div class="container">
+            <h3 class="section-title text-center mb-5"><i data-lucide="list" class="icon-sm me-2"></i>Supported Breeds (15)</h3>
+            <div class="row g-4">
+                <!-- Cattle Breeds -->
+                <div class="col-lg-6">
+                    <div class="breed-group-card">
+                        <div class="breed-group-header bg-primary-soft">
+                            <i data-lucide="paw-print" class="icon-sm me-2"></i>
+                            <span>Cattle Breeds (8)</span>
+                        </div>
+                        <div class="breed-group-body">
+                            <ul class="breed-list">
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Gir</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Sahiwal</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Red Sindhi</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Ongole</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Tharparkar</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Kankrej</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Hallikar</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Deoni</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Buffalo Breeds -->
+                <div class="col-lg-6">
+                    <div class="breed-group-card">
+                        <div class="breed-group-header bg-success-soft">
+                            <i data-lucide="droplets" class="icon-sm me-2"></i>
+                            <span>Buffalo Breeds (7)</span>
+                        </div>
+                        <div class="breed-group-body">
+                            <ul class="breed-list">
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Murrah</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Jaffarabadi</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Surti</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Mehsana</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Bhadawari</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Nagpuri</li>
+                                <li><i data-lucide="circle-dot" class="icon-sm me-2"></i>Pandharpuri</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="py-5 bg-soft">
+        <div class="container">
+            <h3 class="section-title text-center mb-5"><i data-lucide="workflow" class="icon-sm me-2"></i>Application Workflow</h3>
+            <div class="workflow-container">
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i data-lucide="upload"></i></div>
+                    <span>User Uploads Image</span>
+                </div>
+                <div class="workflow-arrow"><i data-lucide="chevron-right"></i></div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i data-lucide="sliders"></i></div>
+                    <span>Image Preprocessing</span>
+                </div>
+                <div class="workflow-arrow"><i data-lucide="chevron-right"></i></div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i data-lucide="brain"></i></div>
+                    <span>Deep Learning Model</span>
+                </div>
+                <div class="workflow-arrow"><i data-lucide="chevron-right"></i></div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i data-lucide="tag"></i></div>
+                    <span>Breed Prediction</span>
+                </div>
+                <div class="workflow-arrow"><i data-lucide="chevron-right"></i></div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i data-lucide="monitor"></i></div>
+                    <span>Display Results</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action -->
+    <section class="py-5 text-center">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="btn btn-primary-custom btn-lg">
+                <i data-lucide="upload-cloud" class="icon-sm me-2"></i>
+                Try It Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p class="mb-1">&copy; 2024 Image-Based Breed Recognition for Cattle and Buffaloes of India</p>
+            <p class="small text-muted-light mb-0">B.E. / B.Tech Final Year Project &middot; Built with TensorFlow, Flask &amp; Bootstrap</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

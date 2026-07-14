@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Breed Recognition AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+                <i data-lucide="cow" class="icon-sm"></i>
+                <span>Breed Recognition AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Result Section -->
+    <section class="result-section py-5">
+        <div class="container">
+            <!-- Success Banner -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8">
+                    <div class="success-banner text-center">
+                        <div class="success-icon-wrapper mx-auto">
+                            <i data-lucide="check-circle" class="success-icon"></i>
+                        </div>
+                        <h2 class="mt-3">Prediction Complete!</h2>
+                        <p>The AI model has successfully analyzed your image.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center g-4">
+                <!-- Uploaded Image -->
+                <div class="col-lg-5">
+                    <div class="card result-card shadow-lg h-100">
+                        <div class="card-header-custom">
+                            <i data-lucide="image" class="icon-sm me-2"></i>
+                            Uploaded Image
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="result-image-wrapper">
+                                <img src="{{ image_url }}" alt="Uploaded animal" class="result-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Details -->
+                <div class="col-lg-7">
+                    <div class="card result-card shadow-lg h-100">
+                        <div class="card-header-custom">
+                            <i data-lucide="file-text" class="icon-sm me-2"></i>
+                            Prediction Results
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Animal Type -->
+                            <div class="result-row d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="result-icon-circle bg-primary-soft">
+                                        <i data-lucide="paw-print" class="icon-sm"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted-light d-block">Animal Type</small>
+                                        <span class="result-value">{{ result.animal_type }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="result-divider">
+
+                            <!-- Breed -->
+                            <div class="result-row d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="result-icon-circle bg-success-soft">
+                                        <i data-lucide="tag" class="icon-sm"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted-light d-block">Breed</small>
+                                        <span class="result-value">{{ result.breed }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="result-divider">
+
+                            <!-- Confidence -->
+                            <div class="result-row d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3 w-100">
+                                    <div class="result-icon-circle bg-warning-soft">
+                                        <i data-lucide="gauge" class="icon-sm"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <small class="text-muted-light d-block">Confidence Score</small>
+                                        <span class="result-value">{{ result.confidence_pct }}</span>
+                                        <div class="confidence-bar mt-2">
+                                            <div class="confidence-fill" style="width: {{ (result.confidence * 100) | round(2) }}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="result-divider">
+
+                            <!-- Prediction Time -->
+                            <div class="result-row d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="result-icon-circle bg-info-soft">
+                                        <i data-lucide="clock" class="icon-sm"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted-light d-block">Prediction Time</small>
+                                        <span class="result-value">{{ result.prediction_time_str }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Predictions -->
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-12">
+                    <div class="card result-card shadow-lg">
+                        <div class="card-header-custom">
+                            <i data-lucide="bar-chart-3" class="icon-sm me-2"></i>
+                            Top 5 Breed Probabilities
+                        </div>
+                        <div class="card-body p-4">
+                            {% set sorted_probs = result.all_probabilities|dictsort(false, 'value')|reverse %}
+                            {% for breed, prob in sorted_probs[:5] %}
+                            <div class="prob-row mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-medium {% if breed == result.breed %}text-primary-custom{% endif %}">
+                                        {{ breed }}
+                                        {% if breed == result.breed %}<i data-lucide="check" class="icon-sm ms-1"></i>{% endif %}
+                                    </span>
+                                    <span class="text-muted-light">{{ "%.2f"|format(prob * 100) }}%</span>
+                                </div>
+                                <div class="prob-bar">
+                                    <div class="prob-fill {% if breed == result.breed %}prob-fill-active{% endif %}" style="width: {{ (prob * 100)|round(2) }}%"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-6 text-center">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary-custom btn-lg me-2">
+                        <i data-lucide="refresh-cw" class="icon-sm me-2"></i>
+                        Predict Another
+                    </a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-custom btn-lg">
+                        <i data-lucide="info" class="icon-sm me-2"></i>
+                        About Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p class="mb-1">&copy; 2024 Image-Based Breed Recognition for Cattle and Buffaloes of India</p>
+            <p class="small text-muted-light mb-0">B.E. / B.Tech Final Year Project &middot; Built with TensorFlow, Flask &amp; Bootstrap</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
